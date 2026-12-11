@@ -7,3 +7,4 @@ gas/.clasp.json
 *.key
 .env
 .dev-data/
+.clasp.json

@@ -8,12 +8,12 @@
 5. `npx clasp create-deployment` → 배포 ID를 아래에 기록.
 6. `config.js`의 `GAS_URL`에 `https://script.google.com/macros/s/배포ID/exec` 입력.
 
-**배포 ID**: (배포 후 기록)
+**배포 ID**: `AKfycbwjAJxFW1GVfswi_1OE0rcuiuJ1C_EOX8BLInDHnuoytFHcFb0hBdBaSTpNvPlivQs8Wg`
 
 업데이트할 때는 주소가 바뀌지 않게 항상 같은 배포를 갱신합니다.
 ```
 npx clasp push -f
-npx clasp update-deployment 배포ID
+npx clasp update-deployment AKfycbwjAJxFW1GVfswi_1OE0rcuiuJ1C_EOX8BLInDHnuoytFHcFb0hBdBaSTpNvPlivQs8Wg
 ```
 화면을 업데이트할 때는 `sw.js`의 `VERSION`을 올린 뒤 push 합니다.
 

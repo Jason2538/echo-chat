@@ -1,5 +1,5 @@
 // 서비스워커: 앱 화면 캐시(오프라인에서도 열림) + 푸시 알림
-const VERSION = 'echo-chat-v1';
+const VERSION = 'echo-chat-v2';
 
 /* ---------- 알림 탭 (Firebase보다 먼저 등록해야 한다) ---------- */
 self.addEventListener('notificationclick', e => {
