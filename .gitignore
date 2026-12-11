@@ -1,0 +1,9 @@
+node_modules/
+.clasprc.json
+gas/.clasp.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+.env
+.dev-data/

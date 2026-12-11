@@ -1,0 +1,37 @@
+/* 디자인 토큰: 색·글자·간격 */
+:root {
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, "D2Coding", monospace;
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --brand: #5865f2; --brand-hover: #4752c4;
+  --red: #f23f43; --red-btn: #d83a3f; --green: #23a55a; --yellow: #f0b232;
+  --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px);
+  --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+  --vh: 100dvh;
+}
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-rail: #1e1f22; --bg-side: #2b2d31; --bg: #313338; --bg-user: #232428; --bg-input: #383a40; --bg-float: #1e1f22; --bg-card: #2b2d31;
+  --hover: rgba(255,255,255,.055); --active: rgba(255,255,255,.11); --msg-hover: rgba(0,0,0,.1); --line: rgba(255,255,255,.09);
+  --head: #f2f3f5; --text: #dbdee1; --muted: #a3a9b4; --link: #4fb3ff; --accent-text: #a5adff;
+  --mention-bg: rgba(240,178,50,.1); --mention-text: #c9cdfb; --mention-pill: rgba(88,101,242,.32); --shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-rail: #e3e5e8; --bg-side: #f2f3f5; --bg: #ffffff; --bg-user: #e9eaed; --bg-input: #ebedef; --bg-float: #ffffff; --bg-card: #f2f3f5;
+  --hover: rgba(6,6,7,.055); --active: rgba(6,6,7,.11); --msg-hover: rgba(6,6,7,.025); --line: rgba(6,6,7,.1);
+  --head: #060607; --text: #313338; --muted: #5c5e66; --link: #0060c0; --accent-text: #4752c4;
+  --mention-bg: rgba(240,178,50,.14); --mention-text: #4752c4; --mention-pill: rgba(88,101,242,.15); --shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="system"] {
+    color-scheme: light;
+    --bg-rail: #e3e5e8; --bg-side: #f2f3f5; --bg: #ffffff; --bg-user: #e9eaed; --bg-input: #ebedef; --bg-float: #ffffff; --bg-card: #f2f3f5;
+    --hover: rgba(6,6,7,.055); --active: rgba(6,6,7,.11); --msg-hover: rgba(6,6,7,.025); --line: rgba(6,6,7,.1);
+    --head: #060607; --text: #313338; --muted: #5c5e66; --link: #0060c0; --accent-text: #4752c4;
+    --mention-bg: rgba(240,178,50,.14); --mention-text: #4752c4; --mention-pill: rgba(88,101,242,.15); --shadow: 0 8px 24px rgba(0,0,0,.18);
+  }
+}
+html { font-size: 16px; }
+html[data-font="0"] { font-size: 14.5px; }
+html[data-font="2"] { font-size: 18.5px; }

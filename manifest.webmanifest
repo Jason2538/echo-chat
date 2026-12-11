@@ -1,0 +1,11 @@
+{
+  "id": "/echo-messenger/", "name": "Echo", "short_name": "Echo", "lang": "ko", "dir": "ltr",
+  "description": "친구들과 쓰는 우리끼리 메신저",
+  "display": "standalone", "start_url": "/echo-messenger/", "scope": "/echo-messenger/",
+  "theme_color": "#1e1f22", "background_color": "#1e1f22", "categories": ["social"],
+  "icons": [
+    { "src": "assets/app-icon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/app-icon/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/app-icon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

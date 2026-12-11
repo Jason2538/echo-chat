@@ -1,0 +1,21 @@
+/* 기본 초기화 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--bg-rail); }
+body { position: fixed; inset: 0; font-family: var(--font); font-size: 1rem; line-height: 1.4; color: var(--text); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; word-break: keep-all; overflow-wrap: anywhere; }
+button, input, textarea { font: inherit; color: inherit; background: none; border: 0; outline: 0; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+input, textarea { user-select: text; -webkit-user-select: text; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; -webkit-user-drag: none; }
+svg.ic { display: block; flex: none; pointer-events: none; }
+#app { position: fixed; top: 0; left: 0; right: 0; height: var(--vh); }
+.scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.scroll::-webkit-scrollbar { width: 8px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--active); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.grow { flex: 1; min-width: 0; }
+.muted { color: var(--muted); }
+.hide { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

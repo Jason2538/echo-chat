@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Echo</title>
+<meta name="description" content="친구들과 쓰는 우리끼리 메신저, Echo">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1f22">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" sizes="32x32" href="assets/app-icon/icon-32.png">
+<link rel="icon" sizes="16x16" href="assets/app-icon/icon-16.png">
+<link rel="apple-touch-icon" href="assets/app-icon/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Echo">
+<!--splash-->
+<link rel="apple-touch-startup-image" href="assets/splash/440x956@3-light.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/440x956@3-dark.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/430x932@3-light.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/430x932@3-dark.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/402x874@3-light.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/402x874@3-dark.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/393x852@3-light.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/393x852@3-dark.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/390x844@3-light.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/390x844@3-dark.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/428x926@3-light.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/428x926@3-dark.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/375x812@3-light.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/375x812@3-dark.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/414x896@3-light.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/414x896@3-dark.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/414x896@2-light.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/414x896@2-dark.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (prefers-color-scheme:dark)">
+<link rel="apple-touch-startup-image" href="assets/splash/375x667@2-light.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (prefers-color-scheme:light)">
+<link rel="apple-touch-startup-image" href="assets/splash/375x667@2-dark.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (prefers-color-scheme:dark)">
+<!--/splash-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+<script>
+  // 화면이 그려지기 전에 테마와 글자 크기를 적용해 깜빡임을 막는다
+  try { var p = JSON.parse(localStorage.getItem('echo.prefs') || '{}'); document.documentElement.dataset.theme = p.theme || 'dark'; document.documentElement.dataset.font = p.font || '1'; } catch (e) {}
+</script>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="app"><div class="boot"><img src="assets/app-icon/logo.svg" alt=""></div></div>
+<div id="layers"></div>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
