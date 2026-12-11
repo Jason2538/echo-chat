@@ -13,7 +13,7 @@
 ## 개발
 ```
 npm install
-npm run dev     # http://localhost:8787/echo-messenger/  (계정: jason, mina … / 비밀번호: echo1234, 로컬 전용)
+npm run dev     # http://localhost:8787/echo-chat/  (계정: jason, mina … / 비밀번호: echo1234, 로컬 전용)
 npm test        # 서버 코드 테스트
 npm run assets  # 아이콘·이미지 다시 만들기
 ```

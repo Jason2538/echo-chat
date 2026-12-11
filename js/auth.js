@@ -12,12 +12,12 @@ const SLIDES = [
 /** 로그인 전 화면 */
 export function showAuth() {
   const app = document.getElementById('app');
-  if (localStorage.getItem('echo.seen')) return login(app);
+  if (localStorage.getItem('echochat.seen')) return login(app);
   let i = 0;
   const draw = () => {
     const [img, t, d] = SLIDES[i];
     app.replaceChildren(h('div.auth.scroll', h('div', h('img.ill', { src: `assets/illustrations/${img}.svg`, alt: '' }), h('h1', t), h('p.sub', { style: { whiteSpace: 'pre-line' } }, d), h('div.pg', SLIDES.map((_, k) => h('i', { class: k === i ? 'on' : '' }))),
-      h('button.btn.wide', { onclick: () => { if (++i < SLIDES.length) return draw(); localStorage.setItem('echo.seen', '1'); login(app); } }, i < SLIDES.length - 1 ? '다음' : '시작하기'))));
+      h('button.btn.wide', { onclick: () => { if (++i < SLIDES.length) return draw(); localStorage.setItem('echochat.seen', '1'); login(app); } }, i < SLIDES.length - 1 ? '다음' : '시작하기'))));
   };
   draw();
 }

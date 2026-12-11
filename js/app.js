@@ -15,7 +15,7 @@ let ui = null, tab = 'home', roomLayer = null, wasMobile = isMobile();
 
 /* ---------- 시작 ---------- */
 async function boot() {
-  S.token = localStorage.getItem('echo.token') || await idb.get('kv', 'token') || null;
+  S.token = localStorage.getItem('echochat.token') || await idb.get('kv', 'token') || null;
   if (!S.token) return showAuth();
   S.outbox = (await idb.all('outbox') || []).sort((a, b) => a.at - b.at);
   const cached = await loadBoot();
@@ -113,7 +113,7 @@ export function openRoom(id) {
   if (S.room === id) S.room = null;
   S.room = id; S.typing = [];
   S.sel = r.server || 'home';
-  if (r.server) localStorage.setItem('echo.last.' + r.server, id);
+  if (r.server) localStorage.setItem('echochat.last.' + r.server, id);
   if (tab !== 'home' && isMobile()) { tab = 'home'; arrange(); }
   mountChat(ui.main, id);
   ui.shell.classList.add('room');
@@ -136,7 +136,7 @@ on('select', id => {
   S.sel = id;
   if (tab !== 'home') { tab = 'home'; arrange(); }
   if (!isMobile()) {
-    const list = id === 'home' ? [] : channels(id), last = localStorage.getItem('echo.last.' + id);
+    const list = id === 'home' ? [] : channels(id), last = localStorage.getItem('echochat.last.' + id);
     const go = list.find(r => r.id === last) || list[0];
     if (go) return openRoom(go.id);
     if (S.room) leaveRoomView();

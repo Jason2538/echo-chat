@@ -12,11 +12,11 @@ export const S = {
 };
 
 /* ---------- 설정 (localStorage) ---------- */
-export const prefs = Object.assign({ theme: 'dark', font: '1', sound: true, hide: false, hq: true }, JSON.parse(localStorage.getItem('echo.prefs') || '{}'));
+export const prefs = Object.assign({ theme: 'dark', font: '1', sound: true, hide: false, hq: true }, JSON.parse(localStorage.getItem('echochat.prefs') || '{}'));
 /** 설정 저장 + 화면에 적용 */
 export function setPref(k, v) {
   prefs[k] = v;
-  localStorage.setItem('echo.prefs', JSON.stringify(prefs));
+  localStorage.setItem('echochat.prefs', JSON.stringify(prefs));
   document.documentElement.dataset.theme = prefs.theme;
   document.documentElement.dataset.font = prefs.font;
 }
@@ -31,7 +31,7 @@ let dbp;
 /** DB 열기 */
 function db() {
   return dbp ||= new Promise((ok, no) => {
-    const r = indexedDB.open('echo', 1);
+    const r = indexedDB.open('echo-chat', 1);
     r.onupgradeneeded = () => ['kv', 'msgs', 'outbox', 'uploads'].forEach(s => r.result.createObjectStore(s));
     r.onsuccess = () => ok(r.result);
     r.onerror = () => no(r.error);
@@ -93,14 +93,14 @@ export async function loadBoot() {
 /** 토큰 저장 (IndexedDB + localStorage 백업) */
 export function saveToken(t) {
   S.token = t;
-  if (t) { localStorage.setItem('echo.token', t); idb.set('kv', 'token', t); }
-  else { localStorage.removeItem('echo.token'); idb.del('kv', 'token'); }
+  if (t) { localStorage.setItem('echochat.token', t); idb.set('kv', 'token', t); }
+  else { localStorage.removeItem('echochat.token'); idb.del('kv', 'token'); }
 }
 /** 로그아웃: 이 기기의 모든 기록 삭제 */
 export async function wipe() {
   S.me = null;
   saveToken(null);
-  localStorage.removeItem('echo.fcm');
+  localStorage.removeItem('echochat.fcm');
   await Promise.all(['kv', 'msgs', 'outbox', 'uploads'].map(s => idb.clear(s)));
   if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
 }

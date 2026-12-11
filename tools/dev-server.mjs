@@ -1,11 +1,11 @@
-// 로컬 테스트 서버: node tools/dev-server.mjs → http://localhost:8787/echo-messenger/
+// 로컬 테스트 서버: node tools/dev-server.mjs → http://localhost:8787/echo-chat/
 // 화면 파일 + 가짜 구글 서버(gas-shim) + 예시 데이터를 함께 제공한다
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createGas } from './gas-shim.mjs';
 
-const PORT = Number(process.env.PORT) || 8787, BASE = '/echo-messenger/', ROOT = path.join(import.meta.dirname, '..');
+const PORT = Number(process.env.PORT) || 8787, BASE = '/echo-chat/', ROOT = path.join(import.meta.dirname, '..');
 const LATENCY = Number(process.env.LATENCY) || 250; // 실제 서버처럼 조금 느리게
 const g = createGas({ baseUrl: 'http://localhost:' + PORT });
 g.setup();

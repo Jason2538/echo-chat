@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const BASE = 'http://localhost:8787', URL_ = BASE + '/echo-messenger/', SHOT = process.argv[2];
+const BASE = 'http://localhost:8787', URL_ = BASE + '/echo-chat/', SHOT = process.argv[2];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const rows = [];
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--no-first-run'] });
@@ -17,7 +17,7 @@ async function login(id, w, hgt, mobile) {
   p.on('pageerror', e => errors.push(id + ': ' + e.message));
   p.on('response', async r => { if (r.url().endsWith('/api')) { const t = await r.text().catch(() => ''); if (t.includes('"ok":false')) console.log('응답', id, r.request().postData()?.slice(0, 60).replace(/"token.*/, ''), t); } });
   p.on('dialog', d => d.accept());
-  await p.evaluateOnNewDocument(() => { localStorage.setItem('echo.seen', '1'); });
+  await p.evaluateOnNewDocument(() => { localStorage.setItem('echochat.seen', '1'); });
   await p.goto(URL_);
   await p.waitForSelector('form');
   await p.type('[name=loginId]', id); await p.type('[name=password]', 'echo1234');
@@ -77,7 +77,7 @@ await step('모두에게서 삭제', async () => { await A.evaluate(() => { [...
 // 파일
 const tmp = path.join(os.tmpdir(), 'echo-e2e-120MB.bin');
 fs.writeFileSync(tmp, Buffer.alloc(120 * 1048576, 7));
-const pickFile = async (p, f) => { const [c] = await Promise.all([p.waitForFileChooser(), p.evaluate(async () => { (await import('/echo-messenger/js/upload.js')).pick((await import('/echo-messenger/js/store.js')).S.room); })]); await c.accept([f]); };
+const pickFile = async (p, f) => { const [c] = await Promise.all([p.waitForFileChooser(), p.evaluate(async () => { (await import('/echo-chat/js/upload.js')).pick((await import('/echo-chat/js/store.js')).S.room); })]); await c.accept([f]); };
 const state = async () => (await fetch(BASE + '/_state')).json();
 await step('120MB 업로드 중 연결 3번 끊김 → 이어 올리기', async () => {
   const t = Date.now(); await pickFile(A, tmp); await wait(300); await fetch(BASE + '/_fault?upload=3'); await shot(A, 'upload');
@@ -109,7 +109,7 @@ await step('채널에서 숫자 줄어듦 (그룹 읽음)', async () => {
 });
 await step('안드로이드 뒤로 가기 = 이전 화면', async () => { await B.evaluate(() => document.querySelector('.chat header .grow').click()); await B.waitForSelector('.sheet'); await wait(400); await shot(B, 'm-info'); await B.goBack(); await wait(500); if (await B.$('.sheet') || !await B.$('.shell.room')) throw new Error('시트'); await B.goBack(); await wait(500); if (await B.$('.shell.room')) throw new Error('방'); });
 await step('이전 메시지 자동 불러오기', async () => {
-  const tok = await B.evaluate(() => localStorage.getItem('echo.token')), rid = await A.evaluate(async () => (await import('/echo-messenger/js/store.js')).S.room);
+  const tok = await B.evaluate(() => localStorage.getItem('echochat.token')), rid = await A.evaluate(async () => (await import('/echo-chat/js/store.js')).S.room);
   for (let i = 0; i < 70; i++) { await fetch(BASE + '/api', { method: 'POST', body: JSON.stringify({ action: 'send', token: tok, roomId: rid, text: '줄' + i, clientMsgId: 'z' + i }) }); }
   return '(70개 전송 완료)';
 });
@@ -119,9 +119,9 @@ await step('키보드가 올라와도 입력창 보임 / 가로 화면', async (
   for (const [w, hh] of [[390, 460], [844, 390]]) { await B.setViewport({ width: w, height: hh, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }); await wait(700); const r = await B.evaluate(() => { const x = document.querySelector('.comp .in2').getBoundingClientRect(); return x.bottom <= innerHeight && x.top > 0 && x.width > 100; }); await shot(B, `m-${w}x${hh}`); if (!r) throw new Error(`${w}x${hh}에서 가려짐`); }
   await B.setViewport({ width: 412, height: 915, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
 });
-await step('가로 스크롤 없음 (큰 글자)', async () => { for (const p of [A, B]) { await p.evaluate(async () => { const s = await import('/echo-messenger/js/store.js'); s.setPref('font', '2'); s.setPref('theme', 'light'); }); await wait(500); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('넘침'); } await shot(A, 'light'); await shot(B, 'm-light-big'); });
+await step('가로 스크롤 없음 (큰 글자)', async () => { for (const p of [A, B]) { await p.evaluate(async () => { const s = await import('/echo-chat/js/store.js'); s.setPref('font', '2'); s.setPref('theme', 'light'); }); await wait(500); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('넘침'); } await shot(A, 'light'); await shot(B, 'm-light-big'); });
 await step('로그아웃하면 토큰 무효', async () => {
-  const tok = await B.evaluate(() => localStorage.getItem('echo.token')); await B.evaluate(async () => { const s = await import('/echo-messenger/js/store.js'); const a = await import('/echo-messenger/js/api.js'); await a.api('logout'); s.emit('logout'); }); await B.waitForSelector('form', { timeout: 8000 });
+  const tok = await B.evaluate(() => localStorage.getItem('echochat.token')); await B.evaluate(async () => { const s = await import('/echo-chat/js/store.js'); const a = await import('/echo-chat/js/api.js'); await a.api('logout'); s.emit('logout'); }); await B.waitForSelector('form', { timeout: 8000 });
   const r = await (await fetch(BASE + '/api', { method: 'POST', body: JSON.stringify({ action: 'me', token: tok }) })).json(); if (r.ok || r.error.code !== 'AUTH') throw new Error('토큰이 살아 있음'); await wait(300); await shot(B, 'm-login');
 });
 await step('오프라인에서도 앱이 열림', async () => {

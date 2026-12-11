@@ -1,5 +1,5 @@
 // 서비스워커: 앱 화면 캐시(오프라인에서도 열림) + 푸시 알림
-const VERSION = 'echo-v1';
+const VERSION = 'echo-chat-v1';
 
 /* ---------- 알림 탭 (Firebase보다 먼저 등록해야 한다) ---------- */
 self.addEventListener('notificationclick', e => {
@@ -36,7 +36,7 @@ const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'css/tok
   ...['pdf', 'doc', 'sheet', 'slide', 'zip', 'audio', 'video', 'code', 'etc'].map(f => `assets/filetypes/${f}.svg`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('echo-chat-') && k !== VERSION) await caches.delete(k);
   await clients.claim();
 })()));
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });

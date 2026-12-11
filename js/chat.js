@@ -29,7 +29,7 @@ export function mountChat(host, id) {
       ib('search', '대화 검색', () => searchBox(c)), ib(r.type === 'dm' ? 'user' : 'friends', '정보', () => isMobile() || innerWidth <= 1000 || !c.side ? openInfo(id) : toggleSide(c))),
     c.list, c.comp.el, c.typ);
   host.replaceChildren(c.el, ...(c.side ? [c.side] : []));
-  if (c.side && localStorage.getItem('echo.side') === '0') c.side.classList.add('hide');
+  if (c.side && localStorage.getItem('echochat.side') === '0') c.side.classList.add('hide');
   c.io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { c.seen = Math.max(c.seen, Number(x.target.dataset.seq)); markRead(c); } }), { root: c.list });
   c.list.addEventListener('scroll', () => {
     c.stick = c.list.scrollHeight - c.list.scrollTop - c.list.clientHeight < 90;
@@ -52,7 +52,7 @@ export function unmountChat() {
   cur = null;
 }
 /** 멤버 칸 접기/펴기 (PC) */
-function toggleSide(c) { const hid = c.side.classList.toggle('hide'); localStorage.setItem('echo.side', hid ? '0' : '1'); }
+function toggleSide(c) { const hid = c.side.classList.toggle('hide'); localStorage.setItem('echochat.side', hid ? '0' : '1'); }
 
 /** 처음 메시지 불러오기: 저장된 것을 먼저 보여주고 서버에서 새로 받는다 */
 async function load(c) {

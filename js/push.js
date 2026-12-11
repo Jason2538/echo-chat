@@ -3,7 +3,7 @@ import { prefs } from './store.js';
 import { api, CFG, device, isIOS } from './api.js';
 
 const V = '13.5.0';
-export const fcmToken = () => localStorage.getItem('echo.fcm');
+export const fcmToken = () => localStorage.getItem('echochat.fcm');
 /** 알림 상태: off | on | denied | ios-install | none(미지원) | nofb(서버 준비 전) */
 export function pushState() {
   if (!CFG.FIREBASE) return 'nofb';
@@ -20,7 +20,7 @@ async function register() {
   const t = await m.getToken(m.getMessaging(app), { vapidKey: CFG.VAPID, serviceWorkerRegistration: reg });
   if (!t) throw new Error('알림을 켜지 못했어요.');
   await api('registerPushToken', { fcmToken: t, platform: isIOS ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop', device, hidePreview: prefs.hide });
-  localStorage.setItem('echo.fcm', t);
+  localStorage.setItem('echochat.fcm', t);
 }
 /** 알림 켜기 (반드시 버튼을 눌렀을 때 호출) */
 export async function enablePush() {
@@ -34,13 +34,13 @@ export async function enablePush() {
 /** 알림 끄기 */
 export async function disablePush() {
   const t = fcmToken();
-  localStorage.removeItem('echo.fcm');
+  localStorage.removeItem('echochat.fcm');
   if (t) await api('unregisterPushToken', { fcmToken: t });
 }
 /** 앱을 켤 때 하루 한 번 토큰 갱신 */
 export function refreshPush(force) {
   if (pushState() !== 'on') return;
-  if (!force && Date.now() - Number(localStorage.getItem('echo.fcmAt') || 0) < 86400000) return;
-  localStorage.setItem('echo.fcmAt', Date.now());
+  if (!force && Date.now() - Number(localStorage.getItem('echochat.fcmAt') || 0) < 86400000) return;
+  localStorage.setItem('echochat.fcmAt', Date.now());
   register().catch(e => console.warn('푸시 갱신 실패', e));
 }
